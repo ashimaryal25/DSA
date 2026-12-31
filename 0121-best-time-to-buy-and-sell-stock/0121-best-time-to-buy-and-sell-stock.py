@@ -1,26 +1,11 @@
-class Solution(object):
-    def maxProfit(self, prices):
-        #using pointers
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        min_val = prices[0]
+        maxProf = 0
+        for c in prices:
+            if c < min_val:
+                min_val = c
 
-        left = 0
+            maxProf = max(maxProf, c - min_val)        
 
-        right = 1
-
-        maxProfit = 0
-        
-        while right < len( prices ): 
-
-            curProfit = prices[right] - prices[left]
-
-            if prices[left] > prices[right]:
-                left = right
-            
-            maxProfit = max( curProfit, maxProfit)
-
-            right += 1
-
-
-        return maxProfit    
-
-
-
+        return maxProf
